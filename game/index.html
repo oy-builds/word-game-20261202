@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anagram Heist — crack the vault code</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" aria-label="Anagram Heist word game">
+  <header id="topbar">
+    <div id="brand">🕵️ ANAGRAM HEIST</div>
+    <div id="hud">
+      <span class="hud-item">SCORE <b id="hud-score">0</b></span>
+      <span class="hud-item">HEIST <b id="hud-round">1/5</b></span>
+      <span class="hud-item">COMBO <b id="hud-combo">×1</b></span>
+    </div>
+  </header>
+
+  <div id="alarm-wrap" aria-label="alarm timer">
+    <div id="alarm-label">⏱ ALARM IN <span id="alarm-secs">180</span>s</div>
+    <div id="alarm-bar"><div id="alarm-fill"></div></div>
+  </div>
+
+  <section id="screen-title" class="screen">
+    <h1>ANAGRAM HEIST</h1>
+    <p class="tagline">Five vaults. Five scrambled codes. One getaway car.</p>
+    <div class="rules">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li>Each vault hides a word — its letters are <b>scrambled</b>.</li>
+        <li>Type the letters (or click the tiles) to spell the word, then press <b>Enter</b>.</li>
+        <li>Read the <b>clue</b> — it tells you what the word means.</li>
+        <li>Stuck? Press <b>Space</b> for a hint: it reveals one letter but costs 25 points and 5 seconds.</li>
+        <li>A wrong code trips the alarm: <b>−10 seconds</b>. Crack a vault first try to grow your <b>combo</b>.</li>
+        <li>Crack all 5 vaults before the alarm hits zero — or get busted.</li>
+      </ol>
+      <p class="controls">⌨️ Type letters · <b>Enter</b> submit · <b>Backspace</b> undo · <b>Space</b> hint · 🖱️ click tiles</p>
+    </div>
+    <button id="btn-start" class="big-btn">START THE HEIST</button>
+    <p class="foot">A fresh word game: no crosswords, no grids — just you, a vault, and a jumble of letters.</p>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <div id="vault">
+      <div id="vault-door">🔐 VAULT <span id="vault-num">1</span></div>
+      <p id="clue">Clue goes here.</p>
+      <div id="slots" aria-label="your answer"></div>
+      <div id="tiles" aria-label="scrambled letters"></div>
+      <div id="feedback" role="status"></div>
+      <div id="actions">
+        <button id="btn-hint" class="btn">💡 HINT (−25 pts, −5s)</button>
+        <button id="btn-clear" class="btn">↩ CLEAR</button>
+        <button id="btn-submit" class="btn primary">🔓 CRACK IT (Enter)</button>
+      </div>
+      <p id="cracked-list"></p>
+    </div>
+  </section>
+
+  <section id="screen-over" class="screen" hidden>
+    <h1 id="over-title">CLEAN GETAWAY!</h1>
+    <p id="over-line" class="tagline"></p>
+    <div id="over-stats"></div>
+    <button id="btn-again" class="big-btn">PLAY AGAIN</button>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

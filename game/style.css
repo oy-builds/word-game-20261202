@@ -1,0 +1,86 @@
+/* Anagram Heist — look: midnight vault, gold on dark slate, big readable letters. */
+:root {
+  --ink: #f4ead5;
+  --dim: #b8a97f;
+  --gold: #f2c14e;
+  --gold-deep: #b8860b;
+  --green: #3ddc84;
+  --red: #ff5d5d;
+  --panel: #1d2433;
+  --panel2: #141a26;
+  --tile: #2b3550;
+  --tile-used: #1a2030;
+  --line: #3a4560;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: radial-gradient(1200px 700px at 50% -10%, #2a3350 0%, #12161f 55%, #0b0e14 100%);
+  color: var(--ink);
+  font-family: "Trebuchet MS", Verdana, system-ui, sans-serif;
+}
+#app { max-width: 860px; margin: 0 auto; padding: 18px 20px 40px; }
+#topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+#brand { font-size: 26px; font-weight: 900; letter-spacing: 2px; color: var(--gold); text-shadow: 0 2px 0 #000; }
+#hud { display: flex; gap: 18px; font-size: 15px; color: var(--dim); }
+#hud b { color: var(--ink); font-size: 19px; }
+#alarm-wrap { margin: 14px 0 4px; }
+#alarm-label { font-size: 15px; font-weight: 700; letter-spacing: 1px; color: var(--dim); }
+#alarm-label.low { color: var(--red); }
+#alarm-bar { height: 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: 4px; }
+#alarm-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--gold), #ffe08a); transition: width .2s linear; }
+#alarm-fill.low { background: linear-gradient(90deg, #c22, var(--red)); }
+
+.screen { margin-top: 10px; }
+h1 { font-size: 52px; margin: 18px 0 4px; letter-spacing: 3px; color: var(--gold); text-align: center; text-shadow: 0 3px 0 #000; }
+.tagline { text-align: center; font-size: 19px; color: var(--dim); margin: 0 0 18px; }
+.rules { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 22px; font-size: 17px; line-height: 1.55; }
+.rules h2 { margin: 0 0 8px; font-size: 19px; letter-spacing: 2px; color: var(--gold); }
+.rules ol { margin: 0; padding-left: 22px; }
+.rules li { margin: 6px 0; }
+.controls { margin: 14px 0 0; font-size: 15px; color: var(--dim); }
+.big-btn {
+  display: block; margin: 22px auto 0; padding: 15px 42px; font-size: 22px; font-weight: 900;
+  letter-spacing: 2px; color: #1a1405; background: linear-gradient(180deg, #ffe08a, var(--gold));
+  border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 0 var(--gold-deep);
+}
+.big-btn:hover { filter: brightness(1.07); }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--gold-deep); }
+.foot { text-align: center; color: var(--dim); font-size: 14px; margin-top: 16px; }
+
+#vault { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+#vault-door { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: var(--gold); }
+#clue { font-size: 21px; margin: 12px 0 18px; color: var(--ink); min-height: 28px; }
+#clue::before { content: "CLUE — "; color: var(--dim); font-size: 14px; letter-spacing: 1px; }
+#slots, #tiles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; min-height: 62px; }
+.slot, .tile {
+  width: 56px; height: 62px; display: flex; align-items: center; justify-content: center;
+  font-size: 34px; font-weight: 900; border-radius: 10px; user-select: none;
+}
+.slot { background: var(--panel2); border: 2px dashed var(--line); color: var(--ink); }
+.slot.filled { border-style: solid; border-color: var(--gold); background: #262d42; }
+.slot.correct { border-color: var(--green); background: #12351f; color: var(--green); }
+.slot.wrong { border-color: var(--red); background: #3d1414; color: var(--red); animation: shake .3s; }
+.tile { background: var(--tile); border: 2px solid var(--line); cursor: pointer; box-shadow: 0 3px 0 #141a26; }
+.tile:hover { border-color: var(--gold); transform: translateY(-2px); }
+.tile.used { background: var(--tile-used); color: #556; border-color: var(--tile-used); cursor: default; box-shadow: none; transform: none; }
+.tile.revealed { border-color: var(--green); color: var(--green); }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+#feedback { min-height: 34px; text-align: center; font-size: 20px; font-weight: 800; margin: 14px 0 4px; }
+#feedback.good { color: var(--green); }
+#feedback.bad { color: var(--red); }
+#feedback.info { color: var(--dim); }
+#actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.btn {
+  padding: 11px 18px; font-size: 16px; font-weight: 700; color: var(--ink);
+  background: var(--tile); border: 1px solid var(--line); border-radius: 9px; cursor: pointer;
+}
+.btn:hover { border-color: var(--gold); }
+.btn.primary { background: linear-gradient(180deg, #ffe08a, var(--gold)); color: #1a1405; border: none; }
+.btn:disabled { opacity: .45; cursor: default; }
+#cracked-list { text-align: center; color: var(--dim); font-size: 15px; min-height: 22px; margin: 14px 0 0; }
+#cracked-list b { color: var(--green); }
+
+#over-stats { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 24px; font-size: 19px; line-height: 1.9; max-width: 480px; margin: 0 auto; }
+#over-stats b { color: var(--gold); }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
